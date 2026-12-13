@@ -1,0 +1,20 @@
+# DELIBERATELY INSECURE - used by the tests and README to show what the auditor catches.
+name: insecure-demo
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions: write-all
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/some-action@v1
+      - name: Greet the PR author
+        run: echo "Title is ${{ github.event.pull_request.title }}"
+      - name: Install tool
+        run: curl -sSL https://example.com/install.sh | bash

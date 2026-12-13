@@ -1,0 +1,144 @@
+name: Security Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly: new CVEs appear even when code doesn't change
+  workflow_dispatch:
+
+# Least privilege by default; individual jobs widen only if they must.
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run every project's unit tests
+        run: python run_tests.py
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # scan full history, not just the tip
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast:
+    name: SAST (Bandit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run Bandit
+        run: |
+          pip install -r requirements-dev.txt
+          mkdir -p reports
+          # Exit code is ignored on purpose: the gate job decides pass/fail from the report.
+          bandit -r . -x "./ci-security-tools/examples,./reports,*/tests/*" -f json -o reports/bandit.json -q || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-bandit
+          path: reports/bandit.json
+          if-no-files-found: error
+
+  dependencies:
+    name: Dependency audit (pip-audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run pip-audit
+        run: |
+          pip install pip-audit==2.10.1
+          mkdir -p reports
+          pip-audit -r requirements-dev.txt -f json -o reports/pip-audit.json || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-pip-audit
+          path: reports/pip-audit.json
+          if-no-files-found: error
+
+  workflow-audit:
+    name: Workflow hardening audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Audit workflows
+        run: |
+          mkdir -p reports
+          python ci-security-tools/tools/workflow_audit.py .github/workflows --json > reports/workflow-audit.json || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-workflow-audit
+          path: reports/workflow-audit.json
+          if-no-files-found: error
+
+  gate:
+    name: Security gate
+    needs: [test, secrets, sast, dependencies, workflow-audit]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          merge-multiple: true
+          path: reports
+      - name: Apply security policy
+        run: |
+          python ci-security-tools/tools/security_gate.py \
+            --bandit reports/bandit.json \
+            --pip-audit reports/pip-audit.json \
+            --requirements requirements-dev.txt \
+            --workflow-audit reports/workflow-audit.json \
+            --policy ci-security-tools/policy/security-policy.json
+      - name: Fail if any upstream job failed
+        if: ${{ contains(needs.*.result, 'failure') }}
+        run: |
+          echo "An upstream job failed (tests or secret scan)."
+          exit 1

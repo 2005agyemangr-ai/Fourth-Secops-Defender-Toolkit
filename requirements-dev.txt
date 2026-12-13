@@ -1,0 +1,3 @@
+# Developer tooling used by the security pipeline. Pinned with == because pip-audit only audits pinned versions.
+bandit==1.9.4
+pip-audit==2.10.1

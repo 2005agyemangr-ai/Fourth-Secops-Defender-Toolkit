@@ -1,0 +1,20 @@
+# Sample list: fictional/defanged-style examples. urlcheck never connects to any of them.
+# --- legitimate ---
+https://www.paypal.com/signin
+https://github.com/2005agyemangr-ai
+https://learn.microsoft.com/en-us/security/
+https://example.org/weekly/42
+# --- should score as phishing ---
+http://paypa1-secure-login.top/verify/account
+https://paypal.com@evil.example/login
+http://192.0.2.45/paypal/login.php
+http://3221225985/update/password
+https://xn--pple-43d.com/signin
+https://secure.login.account.verify.microsoft.example-host.xyz/confirm
+http://rnicrosoft-support.click/unlock
+https://login-appleid.example.zip/recover
+# --- borderline ---
+https://bit.ly/3fakeLink
+http://bit.ly/verify-account
+https://example.org/redirect?url=https://evil.example/collect
+http://example.org:8080/login

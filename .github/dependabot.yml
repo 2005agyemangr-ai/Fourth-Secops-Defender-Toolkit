@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Keeps the pinned-by-SHA actions fresh (and tells you what changed).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"

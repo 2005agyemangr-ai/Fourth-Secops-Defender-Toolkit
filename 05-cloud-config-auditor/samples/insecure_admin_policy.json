@@ -1,0 +1,7 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "EverythingForEveryone", "Effect": "Allow", "Action": "*", "Resource": "*" },
+    { "Sid": "WildcardIam", "Effect": "Allow", "Action": ["iam:*", "s3:*"], "Resource": "arn:aws:iam::123456789012:role/app" }
+  ]
+}

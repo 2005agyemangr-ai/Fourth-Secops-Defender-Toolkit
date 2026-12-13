@@ -1,0 +1,5 @@
+{
+  "bandit":         { "fail_on_severity": ["HIGH"], "max_medium": 3 },
+  "pip_audit":      { "max_vulnerabilities": 0 },
+  "workflow_audit": { "fail_on_severity": ["high", "medium"] }
+}

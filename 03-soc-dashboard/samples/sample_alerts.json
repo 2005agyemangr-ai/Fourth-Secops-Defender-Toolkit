@@ -1,0 +1,353 @@
+{
+ "events_parsed": 87,
+ "alert_count": 29,
+ "alerts": [
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 01:09:03",
+   "group": "192.0.2.77",
+   "evidence_count": 30,
+   "sample": "Failed password for root from 192.0.2.77 port 51329 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 02:52:23",
+   "group": "203.0.113.50",
+   "evidence_count": 39,
+   "sample": "Failed password for root from 203.0.113.50 port 33084 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 02:58:02",
+   "group": "203.0.113.50",
+   "evidence_count": 37,
+   "sample": "Failed password for root from 203.0.113.50 port 37035 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 03:27:15",
+   "group": "203.0.113.50",
+   "evidence_count": 31,
+   "sample": "Failed password for root from 203.0.113.50 port 32289 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 03:35:52",
+   "group": "203.0.113.50",
+   "evidence_count": 32,
+   "sample": "Failed password for root from 203.0.113.50 port 31936 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 04:14:37",
+   "group": "203.0.113.50",
+   "evidence_count": 8,
+   "sample": "Failed password for root from 203.0.113.50 port 48910 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 09:03:35",
+   "group": "203.0.113.9",
+   "evidence_count": 19,
+   "sample": "Failed password for root from 203.0.113.9 port 31526 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 14:18:34",
+   "group": "198.51.100.23",
+   "evidence_count": 31,
+   "sample": "Failed password for root from 198.51.100.23 port 34726 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 15:36:52",
+   "group": "203.0.113.50",
+   "evidence_count": 24,
+   "sample": "Failed password for root from 203.0.113.50 port 48358 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 15:06:06",
+   "group": "198.51.100.23",
+   "evidence_count": 17,
+   "sample": "Failed password for root from 198.51.100.23 port 42202 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 15:36:13",
+   "group": "203.0.113.50",
+   "evidence_count": 8,
+   "sample": "Failed password for root from 203.0.113.50 port 50283 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 16:43:49",
+   "group": "203.0.113.9",
+   "evidence_count": 39,
+   "sample": "Failed password for root from 203.0.113.9 port 44011 ssh2"
+  },
+  {
+   "rule_id": "DET-001",
+   "name": "SSH brute-force attempt",
+   "severity": "high",
+   "mitre": [
+    "T1110.001"
+   ],
+   "time": "2026-11-27 22:29:19",
+   "group": "192.0.2.77",
+   "evidence_count": 34,
+   "sample": "Failed password for root from 192.0.2.77 port 41848 ssh2"
+  },
+  {
+   "rule_id": "DET-002",
+   "name": "SSH username enumeration",
+   "severity": "medium",
+   "mitre": [
+    "T1087"
+   ],
+   "time": "2026-11-27 02:30:44",
+   "group": "198.51.100.23",
+   "evidence_count": 5,
+   "sample": "Invalid user oracle from 203.0.113.50 port 51126"
+  },
+  {
+   "rule_id": "DET-002",
+   "name": "SSH username enumeration",
+   "severity": "medium",
+   "mitre": [
+    "T1087"
+   ],
+   "time": "2026-11-27 03:30:36",
+   "group": "198.51.100.23",
+   "evidence_count": 4,
+   "sample": "Invalid user oracle from 203.0.113.50 port 51126"
+  },
+  {
+   "rule_id": "DET-002",
+   "name": "SSH username enumeration",
+   "severity": "medium",
+   "mitre": [
+    "T1087"
+   ],
+   "time": "2026-11-27 15:30:31",
+   "group": "192.0.2.77",
+   "evidence_count": 11,
+   "sample": "Invalid user oracle from 203.0.113.50 port 51126"
+  },
+  {
+   "rule_id": "DET-003",
+   "name": "Successful login after repeated failures",
+   "severity": "critical",
+   "mitre": [
+    "T1110",
+    "T1078"
+   ],
+   "time": "2026-11-27 02:15:56",
+   "group": "198.51.100.23",
+   "evidence_count": 5,
+   "sample": "Accepted password for root from 198.51.100.23 port 40011 ssh2"
+  },
+  {
+   "rule_id": "DET-004",
+   "name": "Direct root SSH login",
+   "severity": "high",
+   "mitre": [
+    "T1078"
+   ],
+   "time": "2026-11-27 02:15:21",
+   "group": "root",
+   "evidence_count": 1,
+   "sample": "Accepted password for root from 198.51.100.23"
+  },
+  {
+   "rule_id": "DET-005",
+   "name": "New local account created",
+   "severity": "medium",
+   "mitre": [
+    "T1136.001"
+   ],
+   "time": "2026-11-27 02:16:46",
+   "group": "support_svc",
+   "evidence_count": 1,
+   "sample": "new user: name=support_svc, UID=1005"
+  },
+  {
+   "rule_id": "DET-006",
+   "name": "Root shell spawned via sudo",
+   "severity": "medium",
+   "mitre": [
+    "T1548.003"
+   ],
+   "time": "2026-11-27 02:17:28",
+   "group": "support_svc",
+   "evidence_count": 1,
+   "sample": "support_svc : USER=root ; COMMAND=/bin/bash"
+  },
+  {
+   "rule_id": "YARA-001",
+   "name": "Suspicious_PowerShell_Download",
+   "severity": "high",
+   "mitre": [
+    "T1059.001"
+   ],
+   "time": "2026-11-27 06:05:18",
+   "group": "ws-014",
+   "evidence_count": 1,
+   "sample": "invoice_helper.ps1: $iex@29 $dl1@60"
+  },
+  {
+   "rule_id": "YARA-002",
+   "name": "Webshell_PHP_Generic",
+   "severity": "high",
+   "mitre": [
+    "T1505.003"
+   ],
+   "time": "2026-11-27 06:40:38",
+   "group": "web01",
+   "evidence_count": 1,
+   "sample": "/var/www/html/upload.php: $eval@7 $in1@12"
+  },
+  {
+   "rule_id": "YARA-003",
+   "name": "Cryptominer_Config",
+   "severity": "medium",
+   "mitre": [
+    "T1496"
+   ],
+   "time": "2026-11-27 11:02:04",
+   "group": "build-07",
+   "evidence_count": 1,
+   "sample": "miner.conf: stratum+tcp:// xmrig --donate-level"
+  },
+  {
+   "rule_id": "URL-001",
+   "name": "Likely phishing URL clicked",
+   "severity": "high",
+   "mitre": [
+    "T1566.002"
+   ],
+   "time": "2026-11-27 08:20:07",
+   "group": "j.mensah",
+   "evidence_count": 1,
+   "sample": "hxxp://paypa1-secure-login[.]top/verify/account"
+  },
+  {
+   "rule_id": "URL-001",
+   "name": "Likely phishing URL clicked",
+   "severity": "high",
+   "mitre": [
+    "T1566.002"
+   ],
+   "time": "2026-11-27 08:22:32",
+   "group": "a.boateng",
+   "evidence_count": 1,
+   "sample": "hxxps://paypal[.]com@evil[.]example/login"
+  },
+  {
+   "rule_id": "NET-001",
+   "name": "Docker API exposed (2375)",
+   "severity": "critical",
+   "mitre": [
+    "T1190"
+   ],
+   "time": "2026-11-27 12:45:26",
+   "group": "10.0.4.12",
+   "evidence_count": 1,
+   "sample": "10.0.4.12:2375 open docker-api"
+  },
+  {
+   "rule_id": "NET-002",
+   "name": "Redis exposed without auth",
+   "severity": "high",
+   "mitre": [
+    "T1190"
+   ],
+   "time": "2026-11-27 13:10:10",
+   "group": "10.0.4.31",
+   "evidence_count": 1,
+   "sample": "10.0.4.31:6379 open redis"
+  },
+  {
+   "rule_id": "DET-002",
+   "name": "SSH username enumeration",
+   "severity": "medium",
+   "mitre": [
+    "T1087"
+   ],
+   "time": "2026-11-27 18:03:48",
+   "group": "203.0.113.50",
+   "evidence_count": 3,
+   "sample": "Invalid user <script>alert(1)</script> from 203.0.113.50"
+  },
+  {
+   "rule_id": "DET-002",
+   "name": "<img src=x onerror=alert(1)>",
+   "severity": "low",
+   "mitre": [],
+   "time": "2026-11-27 18:04:21",
+   "group": "\"><svg onload=alert(1)>",
+   "evidence_count": 1,
+   "sample": "Invalid user ' onmouseover='alert(1) from 203.0.113.50"
+  }
+ ]
+}

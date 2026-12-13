@@ -1,0 +1,98 @@
+{
+ "target": "192.168.56.0/24",
+ "scanned_ports": 29,
+ "hosts": 254,
+ "open": 12,
+ "results": [
+  {
+   "host": "192.168.56.10",
+   "port": 22,
+   "state": "open",
+   "service": "ssh",
+   "banner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.10"
+  },
+  {
+   "host": "192.168.56.10",
+   "port": 80,
+   "state": "open",
+   "service": "http",
+   "banner": "HTTP/1.1 200 OK"
+  },
+  {
+   "host": "192.168.56.10",
+   "port": 3306,
+   "state": "open",
+   "service": "mysql",
+   "banner": "",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.11",
+   "port": 21,
+   "state": "open",
+   "service": "ftp",
+   "banner": "220 (vsFTPd 2.3.4)"
+  },
+  {
+   "host": "192.168.56.11",
+   "port": 23,
+   "state": "open",
+   "service": "telnet",
+   "banner": "",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.11",
+   "port": 445,
+   "state": "open",
+   "service": "smb",
+   "banner": "",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.12",
+   "port": 22,
+   "state": "open",
+   "service": "ssh",
+   "banner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13"
+  },
+  {
+   "host": "192.168.56.12",
+   "port": 6379,
+   "state": "open",
+   "service": "redis",
+   "banner": "-NOAUTH Authentication required.",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.12",
+   "port": 2375,
+   "state": "open",
+   "service": "docker-api",
+   "banner": "",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.13",
+   "port": 443,
+   "state": "open",
+   "service": "https",
+   "banner": ""
+  },
+  {
+   "host": "192.168.56.13",
+   "port": 3389,
+   "state": "open",
+   "service": "rdp",
+   "banner": "",
+   "risk": "flagged by scanner"
+  },
+  {
+   "host": "192.168.56.13",
+   "port": 31337,
+   "state": "open",
+   "service": "unknown",
+   "banner": ""
+  }
+ ]
+}

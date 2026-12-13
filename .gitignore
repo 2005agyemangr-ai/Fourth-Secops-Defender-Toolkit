@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+reports/
+.env
+.DS_Store
+dashboard.html
+*.report.md
+*.report.html

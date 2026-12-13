@@ -1,0 +1,30 @@
+{
+ "target": "127.0.0.1",
+ "scanned_ports": 3,
+ "hosts": 1,
+ "open": 3,
+ "results": [
+  {
+   "host": "127.0.0.1",
+   "port": 2121,
+   "state": "open",
+   "service": "ftp",
+   "banner": "220 (vsFTPd 2.3.4)"
+  },
+  {
+   "host": "127.0.0.1",
+   "port": 2222,
+   "state": "open",
+   "service": "ssh",
+   "banner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.10"
+  },
+  {
+   "host": "127.0.0.1",
+   "port": 6379,
+   "state": "open",
+   "service": "redis",
+   "banner": "-NOAUTH Authentication required.",
+   "risk": "Redis often runs without auth"
+  }
+ ]
+}

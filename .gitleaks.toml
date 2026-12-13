@@ -1,0 +1,13 @@
+# Keep gitleaks' default rules, but ignore deliberately fake demo/sample material.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Intentionally fake demo data and test corpora"
+paths = [
+  '''ci-security-tools/examples/''',
+  '''01-phishing-url-detector/samples/''',
+  '''03-soc-dashboard/samples/''',
+  '''04-vuln-report-builder/samples/''',
+  '''05-cloud-config-auditor/samples/'''
+]

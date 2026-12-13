@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "DevAccess", "Effect": "Allow",
+      "Action": ["iam:CreatePolicyVersion", "iam:AttachUserPolicy", "iam:PassRole", "ec2:RunInstances", "s3:PutObject"],
+      "Resource": "*" },
+    { "Sid": "AlmostAdmin", "Effect": "Allow", "NotAction": ["organizations:*"], "Resource": "*" },
+    { "Sid": "ReadOnlyIsFine", "Effect": "Allow", "Action": ["s3:GetObject", "s3:ListBucket"], "Resource": "*" },
+    { "Sid": "DenyIsIgnored", "Effect": "Deny", "Action": "*", "Resource": "*" }
+  ]
+}
